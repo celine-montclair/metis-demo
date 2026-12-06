@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Métis | Demonstração interativa</title>
+<style>
+:root{--ink:#321426;--muted:#654457;--rose:#8b2052;--wash:#fcf0f6;--line:#e6cad9;--paper:#fffafd}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+a{color:var(--rose)}
+:focus-visible{outline:3px solid #9b6207;outline-offset:4px}
+.wrap{width:min(70rem,calc(100% - 2rem));margin-inline:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.top,.row{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}
+.top{justify-content:space-between;min-height:4rem;padding:.5rem 0}
+.logo{color:var(--ink);font-size:1.8rem;font-weight:900;letter-spacing:-.08em;text-decoration:none}
+.logo span{color:var(--rose)}
+nav,.row{display:flex;flex-wrap:wrap;gap:.65rem}
+button,input,select{font:inherit}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem 1rem;border:1px solid var(--rose);border-radius:.7rem;background:var(--rose);color:white;font-weight:680;text-decoration:none;cursor:pointer;text-align:center}
+.alt{background:white;color:var(--rose)}
+.hero{background:linear-gradient(112deg,#3f102a,#7b2450);color:white;padding:clamp(2rem,8vw,6rem) 0}
+.hero h1{margin:0;max-width:14ch;font:500 clamp(2.6rem,8vw,5.3rem)/1 Georgia,serif;letter-spacing:-.045em}
+.hero p{max-width:45ch;margin:1.2rem 0}
+.hero .btn{background:white;color:var(--ink);border-color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+.card,dialog{background:white;border:1px solid var(--line);border-radius:1rem;padding:clamp(1rem,3vw,1.6rem)}
+.card h2,.card h3{margin-top:0}
+.workspace{padding-block:1.75rem}
+.notice{background:var(--wash);border-radius:.65rem;padding:.75rem 1rem}
+.amount{font-size:clamp(1.55rem,5vw,2.5rem);font-weight:800;overflow-wrap:anywhere}
+form{display:grid;gap:.8rem}
+label{display:grid;gap:.3rem;font-weight:650}
+input,select{min-height:44px;width:100%;padding:.5rem .7rem;color:var(--ink);background:white;border:1px solid #aa879a;border-radius:.55rem}
+p:empty{display:none}
+.status{color:var(--muted);overflow-wrap:anywhere}
+.entry{padding:.75rem 0;border-top:1px solid var(--line);justify-content:space-between}
+.entry p{margin:0}
+dialog{width:min(32rem,calc(100% - 2rem));max-height:calc(100% - 2rem);color:var(--ink);overflow-wrap:anywhere}
+dialog::backdrop{background:#321426a0}
+dd{margin:0 0 .75rem;font-weight:650}
+footer{padding:1.5rem 0;color:var(--muted);border-top:1px solid var(--line)}
+.skip{position:absolute;left:1rem;top:-8rem;background:white;padding:.55rem}
+.skip:focus{top:.5rem;z-index:2}
+@media(max-width:30rem){.tool-actions>*{flex:1 1 100%}}
+@media print{body:has(dialog[open])>:not(dialog){display:none}dialog{position:static;max-height:none;border:0}dialog form{display:none}dialog::backdrop{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header><div class="wrap top">
+<a class="logo" href="#inicio" aria-label="Métis, início">métis<span>.</span></a>
+<nav aria-label="Acesso"><a class="btn alt" href="#acesso">Acessar minha conta</a>
+<a class="btn" href="#cadastro">Abra sua conta</a></nav>
+</div></header>
+<main id="conteudo" tabindex="-1">
+<section id="inicio">
+<div class="hero"><div class="wrap">
+<h1 tabindex="-1">Seu trabalho tem história.</h1>
+<p>Organize sua renda, reúna seu histórico num passaporte financeiro e descubra quanto uma parcela pesaria no seu caixa.</p>
+<a class="btn" href="#cadastro">Começar a demonstração</a>
+</div></div>
+<div class="wrap workspace grid">
+<article class="card"><h2>Movimentar sua conta</h2><p>Simule Pix, acompanhe o extrato e abra o comprovante.</p><a href="#pix">Acessar Área Pix</a></article>
+<article class="card"><h2>Passaporte financeiro</h2><p>Veja de onde vieram os lançamentos e baixe um resumo do período.</p><a href="#passaporte">Conhecer o passaporte</a></article>
+<article class="card"><h2>Crédito para crescer</h2><p>Compare a sobra do caixa em um mês normal e se as vendas caírem.</p><a href="#credito">Simular crédito</a></article>
+</div>
+</section>
+<section class="wrap workspace" id="cadastro" hidden>
+<h1 tabindex="-1">Abra sua conta fictícia</h1>
+<div class="card">
+<p>Escolha um perfil de exemplo. A demo usa apenas dados inventados e salva o ensaio neste navegador.</p>
+<form id="register-form"><label>Perfil fictício<select name="profile"><option value="mariana">Mariana · manicure</option><option value="lia">Lia · costureira</option></select></label><div><button>Criar conta de teste</button></div></form>
+<div id="registration" hidden><h2>Conta de teste criada</h2><p>Agência <strong>0001</strong> e conta <strong>000001-9</strong>.</p><a class="btn" id="registration-next" href="#acesso">Fazer primeiro acesso</a></div>
+<p class="status" id="register-status" role="status"></p>
+</div></section>
+<section class="wrap workspace" id="acesso" hidden>
+<h1 tabindex="-1">Acesse sua conta de teste</h1>
+<div class="card"><form id="access-form" autocomplete="off"><label>Agência<input name="agency" inputmode="numeric" maxlength="4" required></label><label>Conta<input name="account" inputmode="numeric" maxlength="8" required></label><div><button>Acessar</button></div></form>
+<p class="status" id="access-status" role="status"></p><p><a href="#cadastro">Ainda não tem conta? Abra sua conta</a></p></div>
+</section>
+<div id="bank" class="wrap workspace" hidden>
+<nav aria-label="Menu da conta" class="tool-actions">
+<a class="btn alt" href="#conta">Extrato</a><a class="btn alt" href="#pix">Área Pix</a><a class="btn alt" href="#negocio">Meu negócio</a>
+<a class="btn alt" href="#passaporte">Passaporte</a><a class="btn alt" href="#credito">Crédito</a><button type="button" class="alt" id="logout">Sair</button>
+</nav>
+<section id="conta" hidden><h1 tabindex="-1">Minha conta</h1><p id="greeting"></p><div class="card"><strong>Saldo disponível</strong><div class="amount" id="balance"></div></div><h2>Extrato</h2><div id="statement" class="card"></div></section>
+<section id="pix" hidden><h1 tabindex="-1">Área Pix</h1><div class="grid">
+<div class="card"><h2>Simular movimentação</h2><form id="pix-form">
+<label>Operação<select name="operation"><option value="receive">Receber venda</option><option value="send">Enviar ao fornecedor fictício</option></select></label>
+<label>Valor em reais<input name="amount" type="number" min="0.01" max="100000" step="0.01" required></label>
+<div><button>Registrar Pix simulado</button></div></form><p class="status" id="pix-status" role="status"></p>
+<button id="last-receipt" type="button" class="alt" hidden>Ver comprovante</button></div>
+<div class="card"><h2>Do Pix ao passaporte</h2><p>O recebimento aparece no extrato e em Meu negócio. Um único lançamento alimenta as duas telas.</p><div class="row"><a class="btn alt" href="#conta">Ver extrato</a><a class="btn alt" href="#negocio">Ver Meu negócio</a></div></div>
+</div></section>
+<section id="negocio" hidden><h1 tabindex="-1">Meu negócio</h1><div class="grid"><div class="card"><h2>Adicionar registro</h2>
+<form id="business-form"><label>Data<input name="date" type="date" required></label><label>Categoria<select name="kind"><option value="sale">Venda</option><option value="cost">Custo do negócio</option><option value="draw">Retirada pessoal</option></select></label><label>Valor em reais<input name="amount" type="number" min="0.01" max="100000" step="0.01" required></label><div><button>Salvar registro fictício</button></div></form>
+<p>Use o exemplo para testar crédito com um mês já fechado.</p><button class="alt" id="example" type="button">Adicionar histórico fictício de novembro</button>
+<p class="status" id="business-status" role="status"></p></div><div class="card"><h2>Histórico do negócio</h2><div id="history"></div></div></div></section>
+<section id="passaporte" hidden><h1 tabindex="-1">Passaporte financeiro</h1><div class="grid">
+<div class="card"><h2>Escolha um período</h2><form id="passport-form"><label>Mês inicial<input type="month" name="from" value="2026-11" required></label><label>Mês final<input type="month" name="to" value="2026-12" required></label><div><button>Gerar passaporte demonstrativo</button></div></form><p class="status" id="passport-status" role="status"></p></div>
+<div class="card" id="passport-summary" hidden><h2 tabindex="-1">Resumo do passaporte</h2><p class="notice">Amostra sem assinatura e sem valor bancário.</p><dl id="passport-details"></dl><div class="row tool-actions"><button type="button" class="alt" id="download">Baixar JSON demonstrativo</button><a class="btn" href="#credito">Simular crédito</a></div></div>
+</div></section>
+<section id="credito" hidden><h1 tabindex="-1">Crédito para crescer</h1><div class="grid"><div class="card">
+<form id="credit-form"><label>Valor desejado em reais<input name="amount" type="number" min="100" max="50000" step="0.01" value="2000" required></label><label>Prazo em meses<select name="term"><option value="6">6</option><option value="12" selected>12</option><option value="18">18</option></select></label><label>Queda nas vendas (%)<input name="drop" type="number" min="0" max="100" value="15" required></label><div><button>Simular parcela</button></div></form><p>Juros de exemplo: 2% ao mês. Reserva mensal de exemplo: R$ 150,00.</p></div>
+<div class="card" id="credit-result" role="status"></div></div></section>
+<div class="workspace"><button type="button" class="alt" id="reset">Reiniciar ensaio neste navegador</button></div>
+</div>
+</main>
+<dialog id="receipt" aria-labelledby="receipt-title"><h2 id="receipt-title">Comprovante Pix</h2><p class="notice">Movimentação simulada, sem valor bancário.</p><dl id="receipt-details"></dl><form method="dialog"><div class="row"><button id="print" type="button" class="alt">Imprimir</button><button>Fechar</button></div></form></dialog>
+<footer><div class="wrap">Métis · Hackathon Conectadas · Demonstração com dados fictícios</div></footer>
+<script>
+'use strict';
+const REFERENCE = '2026-12-05';
+const STORAGE = 'metis.pages.demo.v1';
+const profiles = { mariana: 'Mariana · manicure', lia: 'Lia · costureira' };
+const category = { sale:'Venda', cost:'Custo do negócio', draw:'Retirada pessoal' };
+const money = cents => new Intl.NumberFormat('pt-BR', {style:'currency',currency:'BRL'}).format(cents / 100);
+const balance = entries => entries.reduce((total, entry) => total + (entry.source === 'pix' ? entry.delta : 0), 0);
+const toCents = value => Math.round(Number(value) * 100);
+function addPix(entries, operation, cents, id) {
+  if (!['receive','send'].includes(operation) || !Number.isSafeInteger(cents) || cents < 1 || cents > 10000000) throw Error('Confira o valor da movimentação.');
+  const receive = operation === 'receive';
+  if (!receive && cents > balance(entries)) throw Error('Saldo insuficiente para esse Pix simulado.');
+  return [...entries, {id,date:REFERENCE,cents,source:'pix',kind:receive?'sale':'cost',delta:receive?cents:-cents}];
+}
+function getPassport(entries, from, to) {
+  const valid = /^\d{4}-(0[1-9]|1[0-2])$/;
+  if (!valid.test(from) || !valid.test(to) || from > to) throw Error('Confira o período selecionado.');
+  const selected = entries.filter(entry => entry.date.slice(0,7) >= from && entry.date.slice(0,7) <= to);
+  return {type:'METIS-PAGES-DEMO',from,to,pix:selected.filter(entry=>entry.source==='pix').length,
+    declarado:selected.filter(entry=>entry.source==='manual').length,
+    vendasCentavos:selected.filter(entry=>entry.kind==='sale').reduce((n,entry)=>n+entry.cents,0)};
+}
+function simulate(entries, principal, term, drop) {
+  const installment = Math.round(principal * .02 / (1 - Math.pow(1.02,-term)));
+  const totals = new Map();
+  for (const entry of entries) {
+    const month = entry.date.slice(0,7);
+    if (month >= REFERENCE.slice(0,7)) continue;
+    const monthly = totals.get(month) ?? {sale:0,expense:0};
+    monthly[entry.kind==='sale'?'sale':'expense'] += entry.cents;
+    totals.set(month,monthly);
+  }
+  const months = [...totals.values()];
+  const cash = factor => months.length ? Math.round(months.reduce((n,m)=>n + m.sale * factor - m.expense,0) / months.length) - 15000 - installment : null;
+  return {installment,normal:cash(1),stress:cash(1 - drop / 100)};
+}
+const $ = id => document.getElementById(id);
+const privateScreens = new Set(['conta','pix','negocio','passaporte','credito']);
+const pages = ['inicio','cadastro','acesso',...privateScreens];
+let data = {profile:null,entries:[]};
+let active = false;
+try { const saved = JSON.parse(localStorage.getItem(STORAGE)); if (saved) data = saved; active = sessionStorage.getItem(STORAGE) === 'active'; } catch {}
+let destination = 'conta';
+let passport;
+let lastPix;
+function save(next) {
+  localStorage.setItem(STORAGE, JSON.stringify(next));
+  data = next;
+}
+function message(id, text) { $(id).textContent = text; }
+function element(tag, text) { const node = document.createElement(tag); node.textContent = text; return node; }
+function describe(container, rows) { $(container).replaceChildren(...rows.flatMap(([label,value])=>[element('dt',label),element('dd',value)])); }
+function showReceipt(entry) {
+  const received = entry.delta > 0;
+  describe('receipt-details', [['Valor',money(entry.cents)],['Data',entry.date.split('-').reverse().join('/')],
+    ['Pagador',received?'Cliente fictícia':'Conta Métis fictícia'],['Recebedor',received?'Conta Métis fictícia':'Fornecedor fictício'],['Código de teste',entry.id]]);
+  $('receipt').showModal();
+}
+function paintEntries(id, entries, allowReceipt) {
+  const parent = $(id);
+  parent.replaceChildren();
+  if (!entries.length) parent.append(element('p','Nenhuma movimentação registrada.'));
+  for (const entry of [...entries].reverse()) {
+    const line = element('div',''); line.className = 'row entry';
+    line.append(element('p',entry.date.split('-').reverse().join('/') + ' · ' + category[entry.kind] + ' · ' + (entry.source==='pix'?'Pix simulado':'Autodeclarado')),
+      element('strong',(entry.delta<0?'− ':'')+money(entry.cents)));
+    if (allowReceipt) { const button = element('button','Ver comprovante'); button.className='alt'; button.onclick=()=>showReceipt(entry); line.append(button); }
+    parent.append(line);
+  }
+}
+function refresh() {
+  message('balance',money(balance(data.entries)));
+  message('greeting',profiles[data.profile] ?? '');
+  paintEntries('statement',data.entries.filter(entry=>entry.source==='pix'),true);
+  paintEntries('history',data.entries,false);
+}
+function navigate() {
+  let screen = location.hash.slice(1);
+  if (!pages.includes(screen)) screen='inicio';
+  if (privateScreens.has(screen) && !active) {
+    destination=screen;
+    location.replace('#acesso');
+    return;
+  }
+  for (const page of pages) $(page).hidden = page!==screen;
+  $('bank').hidden = !privateScreens.has(screen);
+  if (privateScreens.has(screen)) refresh();
+  $(screen).querySelector('h1')?.focus();
+}
+function submit(id, status, action) {
+  $(id).addEventListener('submit', event=>{
+    event.preventDefault();
+    try { action(new FormData(event.currentTarget)); }
+    catch (error) { message(status,error.message); }
+  });
+}
+submit('register-form','register-status',fields=>{
+  if (data.profile) throw Error('Já existe uma conta neste navegador. Agência 0001 e conta 000001-9.');
+  const profile = fields.get('profile');
+  if (!Object.hasOwn(profiles,profile)) throw Error('Escolha um perfil de teste.');
+  save({...data,profile});
+  $('registration').hidden=false;
+  $('registration-next').focus();
+  message('register-status','');
+});
+submit('access-form','access-status',fields=>{
+  if (!data.profile) throw Error('Abra uma conta fictícia antes de entrar.');
+  if (fields.get('agency').trim()!=='0001' || fields.get('account').trim().replace('-','')!=='0000019') throw Error('Confira a agência e a conta de teste.');
+  sessionStorage.setItem(STORAGE,'active');
+  active=true;
+  $('access-form').reset();
+  message('access-status','');
+  location.hash='#'+destination;
+});
+$('logout').onclick=()=>{
+  sessionStorage.removeItem(STORAGE);
+  active=false;
+  destination='conta';
+  location.hash='#inicio';
+};
+submit('pix-form','pix-status',fields=>{
+  const entries=addPix(data.entries,fields.get('operation'),toCents(fields.get('amount')),crypto.randomUUID());
+  save({...data,entries});
+  lastPix=entries.at(-1);
+  $('last-receipt').hidden=false;
+  $('pix-form').reset();
+  message('pix-status','Pix simulado registrado no extrato.');
+  $('last-receipt').focus();
+});
+$('last-receipt').onclick=()=>{ if(lastPix) showReceipt(lastPix); };
+$('print').onclick=()=>window.print();
+$('business-form').elements.date.value=REFERENCE;
+$('business-form').elements.date.max=REFERENCE;
+submit('business-form','business-status',fields=>{
+  const date=fields.get('date'), cents=toCents(fields.get('amount')), kind=fields.get('kind');
+  if (!date || date>REFERENCE || !Number.isSafeInteger(cents) || cents<1 || cents>10000000 || !Object.hasOwn(category,kind)) throw Error('Confira a data, a categoria e o valor.');
+  save({...data,entries:[...data.entries,{id:crypto.randomUUID(),date,cents,kind,source:'manual'}]});
+  refresh();
+  message('business-status','Registro adicionado ao histórico.');
+});
+$('example').onclick=()=>{
+  if (data.entries.some(entry=>entry.id==='exemplo-venda')) return message('business-status','O histórico de exemplo já foi incluído.');
+  try {
+    save({...data,entries:[...data.entries,
+      {id:'exemplo-venda',date:'2026-11-20',cents:300000,kind:'sale',source:'manual'},
+      {id:'exemplo-custo',date:'2026-11-20',cents:100000,kind:'cost',source:'manual'}]});
+    refresh();
+    message('business-status','Novembro agora tem duas movimentações fictícias.');
+  } catch (error) { message('business-status',error.message); }
+};
+submit('passport-form','passport-status',fields=>{
+  passport = getPassport(data.entries,fields.get('from'),fields.get('to'));
+  describe('passport-details',[['Período',passport.from+' a '+passport.to],['Perfil fictício',profiles[data.profile]],
+    ['Pix simulados',String(passport.pix)],['Autodeclarados',String(passport.declarado)],['Vendas no período',money(passport.vendasCentavos)]]);
+  $('passport-summary').hidden=false;
+  $('passport-summary').querySelector('h2').focus();
+  message('passport-status','');
+});
+$('download').onclick=()=>{
+  if (!passport) return;
+  const url=URL.createObjectURL(new Blob([JSON.stringify(passport,null,2)],{type:'application/json'}));
+  const link=document.createElement('a');
+  link.href=url; link.download='metis-passaporte-demo.json'; link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+submit('credit-form','credit-result',fields=>{
+  const values=simulate(data.entries,toCents(fields.get('amount')),Number(fields.get('term')),Number(fields.get('drop')));
+  $('credit-result').replaceChildren(element('h2','Parcela mensal estimada'),element('p',money(values.installment)));
+  if(values.normal===null) $('credit-result').append(element('p','Registre um mês fechado em Meu negócio para comparar a sobra do caixa.'));
+  else $('credit-result').append(element('p','Cenário normal: '+money(values.normal)),element('p','Com queda nas vendas: '+money(values.stress)));
+});
+$('reset').onclick=()=>{
+  if (!window.confirm('Apagar a conta fictícia e as movimentações deste navegador?')) return;
+  localStorage.removeItem(STORAGE);
+  sessionStorage.removeItem(STORAGE);
+  location.replace('#inicio');
+  location.reload();
+};
+document.querySelector('.skip').addEventListener('click', event=>{
+  event.preventDefault();
+  $('conteudo').focus();
+});
+window.addEventListener('hashchange',navigate);
+navigate();
+</script>
+</body>
+</html>
